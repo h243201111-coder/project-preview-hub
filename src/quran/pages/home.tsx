@@ -113,14 +113,14 @@ export default function Home() {
           aria-hidden="true"
         />
         <nav className="home-button-stack" aria-label={t("أقسام التطبيق")}>
-          <Link href="/quran-english" className="home-image-button" data-testid="link-quran-english" aria-label="The Holy Quran in English">{language !== "ar" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><BookOpen className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{LANGUAGE_INFO[language].quranTitle}</span></span> : <img src={buttonAsset("quran-english-new")} alt="The Holy Quran in English — Complete and written out" draggable={false} />}</Link>
+          <Link href="/quran-english" className="home-image-button" data-testid="link-quran-english" aria-label="The Holy Quran in English">{language !== "ar" ? <span className="home-text-button"><BookOpen className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{LANGUAGE_INFO[language].quranTitle}</span></span> : <img src={buttonAsset("quran-english-new")} alt="The Holy Quran in English — Complete and written out" draggable={false} />}</Link>
               <Link
                 href="/illuminated-book"
                 className="home-image-button"
                 data-testid="link-illuminated-book"
                 aria-label={t("الكتاب المضيئ")}
               >
-                {language === "ar" ? <img src={buttonAsset("illuminated-book-new")} alt="الكتاب المضيئ — اسأل واعرف وتعلم" draggable={false} /> : <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><Sparkles className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">Illuminated Book</span></span>}
+                {language === "ar" ? <img src={buttonAsset("illuminated-book-new")} alt="الكتاب المضيئ — اسأل واعرف وتعلم" draggable={false} /> : <span className="home-text-button"><Sparkles className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{t("الكتاب المضيئ")}</span></span>}
               </Link>
           {homeButtons.map((button, index) => {
             const Icon = icons[index] ?? BookOpen;
@@ -132,7 +132,7 @@ export default function Home() {
               data-testid={button.testid}
               aria-label={t(button.label)}
             >
-              {language !== "ar" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><Icon className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{t(button.label)}</span></span> : <img
+              {language !== "ar" ? <span className="home-text-button"><Icon className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{t(button.label)}</span></span> : <img
                 src={buttonAsset(button.image)}
                 alt={button.label}
                 draggable={false}

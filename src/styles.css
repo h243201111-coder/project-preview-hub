@@ -378,6 +378,31 @@
   user-select: none;
 }
 
+/* Text version of a home button (non-Arabic languages): exactly the box of the picture buttons (883×190). */
+.home-text-button {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3%, 18px);
+  width: 100%;
+  aspect-ratio: 883 / 190;
+  padding-inline: clamp(12px, 5%, 28px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  background: var(--card);
+  font-size: clamp(13px, 3.9vw, 17px);
+  line-height: 1.2;
+}
+.home-text-button > span {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
 .home-image-button:hover {
   filter: brightness(1.02);
   transform: translateY(-1px);

@@ -7,7 +7,7 @@ import { Button } from "./ui/button";
 import { isNativeRecitationDelivery, loadBaseRecitationFiles, RecitationAssets, setRecitationAssetsPath, type AssetState } from "../lib/recitation-assets";
 
 export function AppPreparation() {
-  const { language } = useLanguage();
+  const { pick } = useLanguage();
   const [state, setState] = useState<AssetState | null>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -37,24 +37,23 @@ export function AppPreparation() {
     void loadBaseRecitationFiles().then(check);
     return () => { disposed = true; if (timer) clearTimeout(timer); };
   }, [attempt]);
-  const en = language !== "ar";
   const confirm = state?.status === "confirmation" || state?.status === "wifi";
   return <Dialog open={state !== null}>
     <DialogContent overlayClassName="z-[1200]" className="z-[1201] max-w-[min(22rem,calc(100vw-2rem))] rounded-lg text-center [&>button:last-child]:hidden"
       onEscapeKeyDown={event => event.preventDefault()} onPointerDownOutside={event => event.preventDefault()}>
       <ShieldCheck className="mx-auto size-9 text-primary" aria-hidden="true" />
-      <DialogTitle>{en ? "Preparing the app" : "جاري تهيئة التطبيق"}</DialogTitle>
+      <DialogTitle>{pick("جاري تهيئة التطبيق", "Preparing the app")}</DialogTitle>
       <DialogDescription>{state?.status === "error"
-        ? (en ? "Check your internet connection and try again." : "تحقق من اتصال الإنترنت وأعد المحاولة.")
-        : confirm ? (en ? "Your approval may be needed to continue." : "قد يلزم تأكيدك لاستكمال التهيئة.")
-        : (en ? "Please wait a moment…" : "يرجى الانتظار قليلًا…")}</DialogDescription>
-      <Progress value={state?.progress ?? 0} aria-label={en ? "Preparation progress" : "تقدم التهيئة"} />
+        ? pick("تحقق من اتصال الإنترنت وأعد المحاولة.", "Check your internet connection and try again.")
+        : confirm ? pick("قد يلزم تأكيدك لاستكمال التهيئة.", "Your approval may be needed to continue.")
+        : pick("يرجى الانتظار قليلًا…", "Please wait a moment…")}</DialogDescription>
+      <Progress value={state?.progress ?? 0} aria-label={pick("تقدم التهيئة", "Preparation progress")} />
       <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground" aria-live="polite">
         <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
         <span>{state?.progress ?? 0}%</span>
       </div>
-      {state?.status === "error" && <Button onClick={() => setAttempt(value => value + 1)}><RotateCcw className="size-4" />{en ? "Try again" : "إعادة المحاولة"}</Button>}
-      {confirm && <Button onClick={() => { void RecitationAssets.confirm().then(() => setAttempt(value => value + 1)).catch(() => setState({ status: "error", progress: state?.progress ?? 0 })); }}>{en ? "Continue" : "متابعة"}</Button>}
+      {state?.status === "error" && <Button onClick={() => setAttempt(value => value + 1)}><RotateCcw className="size-4" />{pick("إعادة المحاولة", "Try again")}</Button>}
+      {confirm && <Button onClick={() => { void RecitationAssets.confirm().then(() => setAttempt(value => value + 1)).catch(() => setState({ status: "error", progress: state?.progress ?? 0 })); }}>{pick("متابعة", "Continue")}</Button>}
     </DialogContent>
   </Dialog>;
 }

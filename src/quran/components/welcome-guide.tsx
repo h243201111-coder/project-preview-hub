@@ -14,22 +14,21 @@ const features = [
 ];
 
 export function WelcomeGuide() {
-  const { language, dir } = useLanguage();
+  const { dir, pick } = useLanguage();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     try { if (!localStorage.getItem(KEY)) setOpen(true); } catch { /* storage unavailable */ }
   }, []);
   if (!open) return null;
   const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } setOpen(false); };
-  const en = language !== "ar";
   return (
     <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" dir={dir} role="dialog" aria-modal="true">
       <div className="bg-card text-card-foreground w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl shadow-xl p-5">
-        <h2 className="font-serif text-primary text-2xl font-bold text-center mb-1">{en ? "Welcome" : "أهلًا بك"}</h2>
-        <p className="text-center text-sm text-muted-foreground font-sans mb-4">{en ? "Here's what you can do in the app" : "هذه أبرز مميزات التطبيق"}</p>
+        <h2 className="font-serif text-primary text-2xl font-bold text-center mb-1">{pick("أهلًا بك", "Welcome")}</h2>
+        <p className="text-center text-sm text-muted-foreground font-sans mb-4">{pick("هذه أبرز مميزات التطبيق", "Here's what you can do in the app")}</p>
         <ul className="space-y-3">
           {features.map(({ icon: Icon, ar, en: e }) => {
-            const [title, desc] = en ? e : ar;
+            const [title, desc] = [pick(ar[0] ?? "", e[0] ?? ""), pick(ar[1] ?? "", e[1] ?? "")];
             return (
               <li key={title} className="flex gap-3 items-start">
                 <span className="shrink-0 w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center"><Icon className="w-5 h-5" /></span>
@@ -42,7 +41,7 @@ export function WelcomeGuide() {
           })}
         </ul>
         <button onClick={close} className="mt-5 w-full h-11 rounded-full bg-primary text-primary-foreground font-sans font-bold">
-          {en ? "Get started" : "ابدأ الآن"}
+          {pick("ابدأ الآن", "Get started")}
         </button>
       </div>
     </div>
