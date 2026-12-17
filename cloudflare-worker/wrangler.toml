@@ -1,0 +1,6 @@
+name = "illuminated-book-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+CORPUS_URL = "https://repo-peek-project-preview.lovable.app/data/illuminated-corpus.json"

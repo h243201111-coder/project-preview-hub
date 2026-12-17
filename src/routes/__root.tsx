@@ -12,6 +12,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Layout } from "../quran/components/layout";
+import { Toaster } from "../quran/components/ui/toaster";
+import { TooltipProvider } from "../quran/components/ui/tooltip";
+import { StartupScreen } from "../quran/components/startup-screen";
+import { LanguageProvider } from "../quran/components/language-provider";
+import { KnowledgeProvider } from "../quran/components/knowledge-provider";
+import { DailyQuestion } from "../quran/components/daily-question";
+import { AppPreparation } from "../quran/components/app-preparation";
 
 function NotFoundComponent() {
   return (
@@ -75,27 +83,31 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "color-scheme", content: "only light" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" },
+      { title: "تقوى القلوب | محمد صديق المنشاوي | تطبيق متكامل" },
+      {
+        name: "description",
+        content:
+          "تطبيق تقوى القلوب: قراءة المصحف، الاستماع للتلاوات، التفسير، الحديث، الأذكار والأدعية، مواقيت الصلاة والقبلة.",
+      },
+      { property: "og:title", content: "تقوى القلوب | محمد صديق المنشاوي | تطبيق متكامل" },
+      {
+        property: "og:description",
+        content:
+          "قراءة المصحف، الاستماع للتلاوات، التفسير، الحديث، الأذكار والأدعية، مواقيت الصلاة والقبلة.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,11 +118,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>
       <body>
+        <StartupScreen />
         {children}
         <Scripts />
       </body>
@@ -120,11 +133,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    import("../quran/lib/reminders").then((m) => m.refreshRemindersOnStart());
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+      <AppPreparation />
+      <KnowledgeProvider>
+      <TooltipProvider>
+        <Layout>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </Layout>
+        <DailyQuestion />
+        <Toaster />
+      </TooltipProvider>
+      </KnowledgeProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

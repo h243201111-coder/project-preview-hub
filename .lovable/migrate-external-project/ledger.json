@@ -1,0 +1,7 @@
+[
+ {"capability":"code, routes, assets, Android project","source":"github:h243201117-prog/repo-peek-project-preview","outcome":"migrate","status":"copied, not verified (user asked for no checks)","next_action":"user reviews preview"},
+ {"capability":"schema and records","source":"none found in repository","outcome":"none","status":"n/a","next_action":""},
+ {"capability":"auth identities","source":"none used by app code","outcome":"none","status":"n/a","next_action":""},
+ {"capability":"AI answers (illuminated book)","source":"src/lib/illuminated/*.server.ts","outcome":"preserve","status":"pending","next_action":"confirm the AI key is available in this project"},
+ {"capability":"cloudflare-worker, AdMob, Capacitor native plugins","source":"repository","outcome":"preserve","status":"copied, unverified","next_action":"native features need an Android build"}
+]
