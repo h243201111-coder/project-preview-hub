@@ -55,6 +55,12 @@ public class RecitationAssetsPlugin extends Plugin {
             .addOnSuccessListener(states -> call.resolve())
             .addOnFailureListener(error -> call.reject("Preparation unavailable", error));
     }
+    /** Frees the phone storage used by the fast-follow recitations; start() downloads them again. */
+    @PluginMethod public void remove(PluginCall call) {
+        manager.removePack(PACK)
+            .addOnSuccessListener(result -> call.resolve())
+            .addOnFailureListener(error -> call.reject("Removal unavailable", error));
+    }
     @PluginMethod public void confirm(PluginCall call) {
         getActivity().runOnUiThread(() -> manager.showConfirmationDialog(getActivity())
             .addOnSuccessListener(result -> call.resolve())

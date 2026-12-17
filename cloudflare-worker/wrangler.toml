@@ -3,4 +3,4 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-CORPUS_URL = "https://repo-peek-project-preview.lovable.app/data/illuminated-corpus.json"
+CORPUS_URL = "https://github-project-lookout.lovable.app/data/illuminated-corpus.json"

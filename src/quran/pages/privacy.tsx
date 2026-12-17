@@ -29,7 +29,7 @@ const sectionsEn: { title: string; body: string[] }[] = [
   { title: "Contact", body: ["For any privacy question, email us at: hamza152524@gmail.com"] },
 ];
 
-const PRIVACY_WEB_URL = "https://h243201117-prog.github.io/repo-peek-project-preview/public/privacy-policy.html";
+const PRIVACY_WEB_URL = "https://github-project-lookout.lovable.app/privacy-policy.html";
 
 export default function Privacy() {
   const { t: tr, dir: uiDir, language, locale } = useLanguage();

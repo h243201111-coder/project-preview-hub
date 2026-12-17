@@ -1,5 +1,5 @@
 
-import { isNativeRecitationDelivery, localRecitationFile } from "./recitation-assets";
+import { isMurattalOnPhone, isNativeRecitationDelivery, localRecitationFile } from "./recitation-assets";
 
 export type RecitationType = "murattal" | "tajweed";
 
@@ -50,8 +50,18 @@ async function getAudioCache() {
   return window.caches.open(AUDIO_CACHE_NAME);
 }
 
+/** File names of one murattal surah as they are stored (large surahs are split). */
+export function murattalFileNames(number: number) {
+  const count = SPLIT_MURATTAL[number];
+  return count ? Array.from({ length: count }, (_, i) => `${number}.part${i}`) : [`${number}.mp3`];
+}
+/** In the Android app: false when the surah was removed from the phone to free space. */
+export function isMurattalAvailable(number: number) {
+  return !isNativeRecitationDelivery() || isMurattalOnPhone(murattalFileNames(number));
+}
+
 export async function isRecitationCached(type: RecitationType, number: number) {
-  if (type === "murattal" && isNativeRecitationDelivery()) return true;
+  if (type === "murattal" && isNativeRecitationDelivery()) return isMurattalAvailable(number);
   const cache = await getAudioCache();
   return Boolean(await cache.match(getRecitationUrl(type, number)));
 }
@@ -63,6 +73,8 @@ export async function downloadRecitation(
   signal?: AbortSignal,
 ) {
   if (type === "murattal" && isNativeRecitationDelivery()) {
+    // Removed to free space: it comes back with the rest of the recitations from Settings.
+    if (!isMurattalAvailable(number)) throw new Error("التلاوة محذوفة من الهاتف");
     onProgress?.(100);
     return;
   }
@@ -157,4 +169,33 @@ export async function getCachedAudioObjectUrl(type: RecitationType, number: numb
   }
 
   return URL.createObjectURL(await response.blob());
+}
+export type DownloadedRecitation = { type: RecitationType; number: number; bytes: number };
+
+/** Recitations the user downloaded to this phone (not the ones that ship inside the app). */
+export async function listDownloadedRecitations(): Promise<DownloadedRecitation[]> {
+  if (typeof window === "undefined" || !("caches" in window)) return [];
+  const cache = await getAudioCache();
+  const items: DownloadedRecitation[] = [];
+  for (const request of await cache.keys()) {
+    const tajweed = /Almusshaf-Al-Mojawwad\/(\d+)\.mp3$/.exec(request.url);
+    const murattal = /\/audio\/murattal\/(\d+)\.mp3$/.exec(request.url);
+    const match = tajweed ?? murattal;
+    if (!match) continue;
+    let bytes = 0;
+    try { bytes = (await (await cache.match(request))?.blob())?.size ?? 0; } catch { /* size unknown */ }
+    items.push({ type: tajweed ? "tajweed" : "murattal", number: Number(match[1]), bytes });
+  }
+  return items.sort((a, b) => a.type.localeCompare(b.type) || a.number - b.number);
+}
+
+/** Deletes downloaded recitations from the phone; they can be downloaded again from their pages. */
+export async function removeDownloadedRecitations(items: Pick<DownloadedRecitation, "type" | "number">[]) {
+  if (typeof window === "undefined" || !("caches" in window)) return;
+  const cache = await getAudioCache();
+  for (const item of items) {
+    const suffix = item.type === "tajweed" ? `Almusshaf-Al-Mojawwad/${item.number.toString().padStart(3, "0")}.mp3` : `/audio/murattal/${item.number}.mp3`;
+    for (const request of await cache.keys()) if (request.url.endsWith(suffix)) await cache.delete(request);
+  }
+  window.dispatchEvent(new Event("quran-offline-audio-updated"));
 }

@@ -79,7 +79,7 @@ export function DailyQuestion() {
         <div className="space-y-3 p-4">
           {!machine && panel}
           <button onClick={start} className="relative block w-full overflow-hidden rounded-2xl" aria-label={tr("ابدأ", "Start")}>
-            <video ref={video} src={`${base}knowledge/${name}.mp4`} poster={`${base}knowledge/${name}-poster.png`} playsInline muted preload="auto"
+            <video ref={video} src={`${base}knowledge/${name}.mp4`} poster={`${base}knowledge/${name}-poster.webp`} playsInline muted preload="auto"
               className={`w-full ${phase === "idle" ? "animate-pulse" : ""}`} onEnded={() => setPhase(p => (p === "spinning" ? "question" : p))} />
             {!machine && phase !== "idle" && <span className="pointer-events-none absolute left-1/2 top-0 h-1/2 w-16 -translate-x-1/2 bg-linear-to-t from-[oklch(0.9_0.12_85/0.7)] to-transparent blur-md" />}
           </button>

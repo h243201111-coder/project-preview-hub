@@ -1,6 +1,7 @@
 import surahs from "@/quran/data/surah-meta.json";
 import { queryOptions } from "@tanstack/react-query";
 import { isExtraLanguage, type AppLanguage } from "./language";
+import { loadOnlineTranslation } from "./quran-translation-online";
 
 export const ENGLISH_QURAN_SOURCE = "Muhammad Asad · The Message of the Qur’an";
 export const englishSurahs = surahs;
@@ -16,15 +17,19 @@ export const englishSurahOptions = (number: number) => queryOptions({
   queryFn: () => loadEnglishSurah(number),
   staleTime: Infinity,
 });
-const translated = import.meta.glob<{ default: string[] }>("../data/translations/*/*.json");
-/** Meanings of one surah in the app language, verse by verse (index 0 = verse 1); Arabic and unknown languages get English. */
-export async function loadQuranTranslation(language: AppLanguage, number: number): Promise<string[]> {
-  const load = isExtraLanguage(language) ? translated[`../data/translations/${language}/${number}.json`] : undefined;
-  if (load) return (await load()).default;
+/** Meanings of one surah in the app language (index 0 = verse 1); the added languages are read online or from the saved copy. */
+export async function loadTranslationStrict(language: AppLanguage, number: number): Promise<string[]> {
+  if (isExtraLanguage(language)) return loadOnlineTranslation(language, number);
   return (await loadEnglishSurah(number)).ayahs.map(a => a.text);
+}
+/** Same, but falls back to the English meanings kept inside the app when there is no internet and no saved copy. */
+export async function loadQuranTranslation(language: AppLanguage, number: number): Promise<string[]> {
+  try { return await loadTranslationStrict(language, number); }
+  catch { return (await loadEnglishSurah(number)).ayahs.map(a => a.text); }
 }
 export const quranTranslationOptions = (language: AppLanguage, number: number) => queryOptions({
   queryKey: ["quran-translation", isExtraLanguage(language) ? language : "en", number],
-  queryFn: () => loadQuranTranslation(language, number),
+  queryFn: () => loadTranslationStrict(language, number),
   staleTime: Infinity,
+  retry: 1,
 });

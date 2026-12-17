@@ -88,6 +88,7 @@ async function askWorker(question: string, references: CorpusEntry[]): Promise<s
 // Lovable AI answers via the published site (the offline APK has no server).
 // Tried in order, so answers survive if one site goes away.
 export const PUBLISHED_ANSWER_URLS = [
+  "https://github-project-lookout.lovable.app/api/public/illuminated-book",
   "https://repo-peek-project-preview.lovable.app/api/public/illuminated-book",
   "https://repo-preview-lounge.lovable.app/api/public/illuminated-book",
 ];

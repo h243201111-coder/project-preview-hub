@@ -4,7 +4,7 @@ import { useLanguage } from "./language-provider";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
 import { Progress } from "./ui/progress";
 import { Button } from "./ui/button";
-import { isNativeRecitationDelivery, loadBaseRecitationFiles, RecitationAssets, setRecitationAssetsPath, type AssetState } from "../lib/recitation-assets";
+import { isNativeRecitationDelivery, isRecitationPackRemovedByUser, loadBaseRecitationFiles, RecitationAssets, setRecitationAssetsPath, setRecitationPackRemovedByUser, type AssetState } from "../lib/recitation-assets";
 
 export function AppPreparation() {
   const { pick } = useLanguage();
@@ -21,9 +21,12 @@ export function AppPreparation() {
         if (disposed) return;
         if (next.status === "ready" && next.assetsPath) {
           setRecitationAssetsPath(next.assetsPath);
+          setRecitationPackRemovedByUser(false);
           setState(null);
           return;
         }
+        // The user freed this space from Settings: never download it again without being asked.
+        if (isRecitationPackRemovedByUser()) { setState(null); return; }
         setState(next);
         if (!requested && (next.status === "missing" || next.status === "error")) {
           requested = true;

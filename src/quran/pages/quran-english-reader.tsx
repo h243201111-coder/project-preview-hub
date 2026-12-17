@@ -15,7 +15,7 @@ export default function QuranEnglishReader({ number }: { number: number }) {
   const { data } = useSuspenseQuery(englishSurahOptions(number));
   const { language, t, en } = useLanguage();
   const info = LANGUAGE_INFO[language];
-  const { data: translated } = useQuery({ ...quranTranslationOptions(language, number), enabled: isExtraLanguage(language) });
+  const { data: translated, isError: translationMissing } = useQuery({ ...quranTranslationOptions(language, number), enabled: isExtraLanguage(language) });
   const meta = englishSurahs.find(s => s.number === number);
   const [showArabic, setShowArabic] = useState(false);
   const [tafsirAyah, setTafsirAyah] = useState<number | null>(null);
@@ -25,6 +25,7 @@ export default function QuranEnglishReader({ number }: { number: number }) {
       <div className="flex items-start gap-3"><Button asChild variant="ghost" size="icon" aria-label={t("قائمة السور")}><Link to="/quran-english"><ArrowLeft /></Link></Button><div className="min-w-0"><h1 className="text-2xl font-bold text-primary">{meta.englishName}</h1><p className="mt-1 text-sm text-muted-foreground">{meta.englishNameTranslation} · {data.ayahs.length} verses</p></div></div>
       <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-muted-foreground">{info.quranSource}</p><label className="flex items-center gap-2 text-sm"><Switch checked={showArabic} onCheckedChange={setShowArabic} aria-label={en("Arabic text")}/>{en("Arabic text")}</label></div>
     </header>
+    {translationMissing && <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-3 text-sm text-foreground">{t("الترجمة بهذه اللغة تحتاج إنترنت الآن، لذلك يظهر النص الإنجليزي. حمّلها من قائمة السور لتعمل بدون إنترنت.")}</p>}
     <div className="divide-y divide-border">
       {data.ayahs.map(a => <article key={a.number} className="space-y-4 py-6" data-testid={`english-verse-${a.number}`}>
         <p className="text-xs font-semibold text-muted-foreground">{number}:{a.number}</p>

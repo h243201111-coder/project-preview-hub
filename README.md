@@ -8,7 +8,7 @@ https://github.com/hamza23557-ctrl/are-they-free-now.git
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://free-now-finder.lovable.app
+**Live app**: https://github-project-lookout.lovable.app
 
 ## Build with Lovable
 

@@ -50,3 +50,9 @@
 - [ ] Real-phone check of ads and hadith — needs the user's Android build.
 
 - [x] French, German, Russian and Indonesian: interface wording, Quran meanings, tafsir and answers in the chosen language; duas, adhkar and quiz questions stay in English until a published translation is supplied.
+
+- [x] Remove unused pictures and shrink home button/background pictures without visible quality loss.
+- [x] Four Quran translations (fr/de/ru/id) read online, with download for offline use.
+- [x] "Free up space" in Settings: delete recitations from the phone and download them again.
+- [x] Point the Illuminated Book answer service and the privacy policy link at this project's published site.
+- [ ] Check "Free up space" (removing and re-downloading the added recitations) on a Play-installed Android release — needs a signed AAB on Google Play.

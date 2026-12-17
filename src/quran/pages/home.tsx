@@ -7,7 +7,7 @@ import { BookOpen, Sparkles, Headphones, Compass, Clock, Heart, HelpCircle } fro
 
 const homeBackground = `${import.meta.env.BASE_URL}quran-home-soft.jpg`;
 const buttonAsset = (name: string) =>
-  `${import.meta.env.BASE_URL}home-buttons/${name}.png`;
+  `${import.meta.env.BASE_URL}home-buttons/${name}.webp`;
 
 const homeButtons = [
   {

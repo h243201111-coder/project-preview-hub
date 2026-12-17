@@ -6,7 +6,8 @@ import { useSurahList } from "@/quran/hooks/useSurahList";
 import { useFavorites } from "@/quran/hooks/useFavorites";
 import { Skeleton } from "@/quran/components/ui/skeleton";
 import { OfflineDownloadButton } from "@/quran/components/offline-download-button";
-import { getCachedAudioObjectUrl, getLocalMurattalUrl, isSplitMurattal } from "@/quran/lib/offline-audio";
+import { getCachedAudioObjectUrl, getLocalMurattalUrl, isMurattalAvailable, isSplitMurattal } from "@/quran/lib/offline-audio";
+import { RECITATION_PACK_EVENT } from "@/quran/lib/recitation-assets";
 import { getAyahMurattalUrl } from "@/quran/lib/quran-search";
 import { useAudioClock, type ExactTimeline } from "@/quran/hooks/useAudioClock";
 import { locateMp3Time, parseMp3Timeline, type Mp3Timeline } from "@/quran/lib/mp3-timeline";
@@ -46,6 +47,14 @@ export default function QuranAudioPlayer() {
   const [buffering, setBuffering] = useState(false);
   useStopOnAppExit(audioRef, () => { setPlaying(false); setBuffering(false); });
   const [audioError, setAudioError] = useState(false);
+  /* Android: the surah may have been removed from the phone with "Free up space". */
+  const [onPhone, setOnPhone] = useState(true);
+  useEffect(() => {
+    const check = () => setOnPhone(isMurattalAvailable(number));
+    check();
+    window.addEventListener(RECITATION_PACK_EVENT, check);
+    return () => window.removeEventListener(RECITATION_PACK_EVENT, check);
+  }, [number]);
   const [playMode, setPlayModeState] = useState(_playMode);
   const setPlayMode = (m: typeof _playMode) => { _playMode = m; setPlayModeState(m); };
   const [rate, setRate] = useState(1);
@@ -383,7 +392,9 @@ export default function QuranAudioPlayer() {
           <span className="font-sans text-sm" dir={uiDir}>{language !== "ar" ? resumeSurah.englishName : resumeSurah.name} · <span dir="ltr">{formatTime(resume.time)}</span></span>
         </button>
       )}
-      {audioError && <p role="alert" className="text-center text-sm text-foreground">{tr("تعذر تشغيل التلاوة. تحقق من الاتصال وحاول مجدداً.")}</p>}
+      {!onPhone && !targetAyah
+        ? <p role="alert" className="text-center text-sm text-foreground">{tr("هذه السورة محذوفة من الهاتف لتوفير المساحة.")} <Link href="/settings" className="font-semibold text-primary underline">{tr("نزّلها مرة أخرى من الإعدادات")}</Link></p>
+        : audioError && <p role="alert" className="text-center text-sm text-foreground">{tr("تعذر تشغيل التلاوة. تحقق من الاتصال وحاول مجدداً.")}</p>}
       {/* player card */}
       <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm pt-[24px] pb-[24px] pl-[24px] pr-[24px] mb-[400px] mt-[0px] ml-[0px] mr-[0px] text-left">
         {/* seek bar */}
