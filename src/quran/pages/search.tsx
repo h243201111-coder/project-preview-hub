@@ -162,7 +162,7 @@ export default function Search() {
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-sm font-bold text-primary">{surah.number}</span>
                   <div className="min-w-0">
-                    <h2 className="font-serif text-2xl text-foreground">{language === "en" ? surah.englishName : surah.name}</h2>
+                    <h2 className="font-serif text-2xl text-foreground">{language !== "ar" ? surah.englishName : surah.name}</h2>
                     <p className="text-xs text-muted-foreground">{surah.numberOfAyahs} {tr("آية")} · {surah.revelationType === "Meccan" ? tr("مكية") : tr("مدنية")}</p>
                   </div>
                 </div>
@@ -182,7 +182,7 @@ export default function Search() {
             {items.slice(0, visibleCount).map((item) => item.kind === "ayah" ? (
               <article key={`a${item.ayah.number}`} className="space-y-3 rounded-lg border border-border bg-card p-4" data-testid={`result-ayah-${item.ayah.number}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-                  <h2 className="font-serif text-lg text-primary">{tr("القرآن")} · {language === "en" ? item.ayah.surah.englishName : item.ayah.surah.name}</h2>
+                  <h2 className="font-serif text-lg text-primary">{tr("القرآن")} · {language !== "ar" ? item.ayah.surah.englishName : item.ayah.surah.name}</h2>
                   <span>{tr("آية")} {item.ayah.numberInSurah} · {tr("صفحة")} {item.ayah.page}</span>
                 </div>
                 <Highlight text={item.ayah.text} query={query} className="quran-text text-2xl leading-loose text-foreground" />

@@ -4,7 +4,7 @@ import { useLanguage } from "@/quran/components/language-provider";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useSearch } from "@/quran/wouter-shim";
 import { TafsirSheet } from "@/quran/components/tafsir-sheet";
-import { TAFSIR_EDITION } from "@/quran/lib/tafsir-online";
+import { LANGUAGE_INFO } from "@/quran/lib/language";
 import { BookOpenText, ChevronRight, Play, Pause, Square, SkipForward, Languages, Repeat, ListMusic, Volume2, Minus, Plus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { englishSurahOptions } from "@/quran/lib/english-quran";
@@ -362,7 +362,7 @@ export default function QuranWrittenReader() {
           {surah ? (
             <div>
               <h1 className="font-serif text-primary font-bold text-[25px] text-center">
-                {language === "en" ? surah.englishName : surah.name}
+                {language !== "ar" ? surah.englishName : surah.name}
               </h1>
               <p className="text-muted-foreground font-sans text-[16px]">
                 {surah.englishName} — {surah.numberOfAyahs} {tr("آية")} —{" "}
@@ -428,7 +428,7 @@ export default function QuranWrittenReader() {
         </div>
       )}
       {tafsirAyah != null && (
-        <TafsirSheet surah={number} ayah={tafsirAyah} edition={language === "en" ? TAFSIR_EDITION.enBrief : TAFSIR_EDITION.ar} onClose={() => setTafsirAyah(null)} />
+        <TafsirSheet surah={number} ayah={tafsirAyah} edition={LANGUAGE_INFO[language].tafsirBrief} onClose={() => setTafsirAyah(null)} />
       )}
       {/* Loading */}
       {loading && (
@@ -454,7 +454,7 @@ export default function QuranWrittenReader() {
             <MushafPage
               key={page.pageNum}
               page={page}
-              surahName={language === "en" ? surah.englishName : surah.name}
+              surahName={language !== "ar" ? surah.englishName : surah.name}
               highlightAyah={highlightAyah}
               ayahRefs={ayahRefs}
               playingAyah={playingAyah}

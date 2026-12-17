@@ -41,9 +41,9 @@ export default function Privacy() {
         </Link>
         <h1 className="text-2xl font-bold text-foreground">{tr("سياسة الخصوصية")}</h1>
       </div>
-      <p className="text-sm text-muted-foreground">{language === "en" ? "Last updated: October 2026" : "آخر تحديث: أكتوبر 2026"}</p>
+      <p className="text-sm text-muted-foreground">{language !== "ar" ? "Last updated: October 2026" : "آخر تحديث: أكتوبر 2026"}</p>
       
-      {(language === "en" ? sectionsEn : sections).map((s) => (
+      {(language !== "ar" ? sectionsEn : sections).map((s) => (
         <section key={s.title} className="space-y-2 rounded-xl border border-border bg-card p-4">
           <h2 className="font-bold text-foreground">{s.title}</h2>
           {s.body.map((p) => <p key={p} className="leading-7 text-muted-foreground">{p}</p>)}
@@ -57,7 +57,7 @@ export default function Privacy() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline"
         >
-          <span>{language === "en" ? "View the web version of the privacy policy" : "عرض نسخة الويب لسياسة الخصوصية"}</span>
+          <span>{language !== "ar" ? "View the web version of the privacy policy" : "عرض نسخة الويب لسياسة الخصوصية"}</span>
           <ExternalLink className="h-4 w-4" />
         </a>
       </div>

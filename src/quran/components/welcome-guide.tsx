@@ -21,7 +21,7 @@ export function WelcomeGuide() {
   }, []);
   if (!open) return null;
   const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } setOpen(false); };
-  const en = language === "en";
+  const en = language !== "ar";
   return (
     <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" dir={dir} role="dialog" aria-modal="true">
       <div className="bg-card text-card-foreground w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl shadow-xl p-5">

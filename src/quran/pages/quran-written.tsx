@@ -28,7 +28,7 @@ export default function QuranWritten() {
         <Link href={`/quran-written/${last.surah}?ayah=${last.ayah}`} data-testid="link-continue-reading"
           className="flex items-center justify-between gap-3 rounded-xl bg-primary px-4 py-3 text-primary-foreground">
           <span className="font-sans text-sm font-semibold">{tr("متابعة القراءة من حيث توقفت")}</span>
-          <span className="font-serif text-lg">{language === "en" ? lastSurah.englishName : lastSurah.name} · {tr("الآية")} {last.ayah}</span>
+          <span className="font-serif text-lg">{language !== "ar" ? lastSurah.englishName : lastSurah.name} · {tr("الآية")} {last.ayah}</span>
         </Link>
       )}
       {error && (
@@ -57,7 +57,7 @@ export default function QuranWritten() {
                   <span className="font-sans text-primary font-semibold text-sm">{surah.number}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-serif text-foreground text-[26px]">{language === "en" ? surah.englishName : surah.name}</p>
+                  <p className="font-serif text-foreground text-[26px]">{language !== "ar" ? surah.englishName : surah.name}</p>
                   <p className="font-sans text-muted-foreground text-[14px]">{surah.englishName} — {surah.englishNameTranslation}</p>
                 </div>
                 <div className="text-left flex-shrink-0">

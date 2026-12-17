@@ -1,8 +1,9 @@
+import type { AppLanguage } from "@/quran/lib/language";
 export type AskResult =
   | { ok: true; answer: string; references: { id: string; label: string; text: string }[] }
   | { ok: false; error: string };
 
-export async function askQuestion(question: string, language?: "ar" | "en"): Promise<AskResult> {
+export async function askQuestion(question: string, language?: AppLanguage): Promise<AskResult> {
   const key = process.env["LOVABLE_API_KEY"];
   if (!key) return { ok: false, error: "خدمة الإجابات غير مهيأة حاليًا." };
   try {

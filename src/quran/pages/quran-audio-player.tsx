@@ -359,7 +359,7 @@ export default function QuranAudioPlayer() {
       <div className="text-center space-y-2">
         {surah ? (
           <>
-            <h1 className="font-serif text-5xl text-primary">{language === "en" ? surah.englishName : surah.name}</h1>
+            <h1 className="font-serif text-5xl text-primary">{language !== "ar" ? surah.englishName : surah.name}</h1>
             <p className="font-sans text-muted-foreground">{surah.englishName} — {surah.englishNameTranslation}</p>
             <p className="font-sans text-xs text-muted-foreground">
               {surah.numberOfAyahs} {tr("آية")} — {surah.revelationType === "Meccan" ? tr("مكية") : tr("مدنية")}
@@ -380,7 +380,7 @@ export default function QuranAudioPlayer() {
         <button onClick={resumeListening} data-testid="button-resume-listening"
           className="w-full flex items-center justify-between gap-3 rounded-2xl bg-primary px-4 py-3 text-primary-foreground shadow-sm">
           <span className="flex items-center gap-2 font-sans text-sm font-semibold"><Play className="w-4 h-4" />{tr("متابعة من حيث توقفت")}</span>
-          <span className="font-sans text-sm" dir={uiDir}>{language === "en" ? resumeSurah.englishName : resumeSurah.name} · <span dir="ltr">{formatTime(resume.time)}</span></span>
+          <span className="font-sans text-sm" dir={uiDir}>{language !== "ar" ? resumeSurah.englishName : resumeSurah.name} · <span dir="ltr">{formatTime(resume.time)}</span></span>
         </button>
       )}
       {audioError && <p role="alert" className="text-center text-sm text-foreground">{tr("تعذر تشغيل التلاوة. تحقق من الاتصال وحاول مجدداً.")}</p>}
@@ -446,8 +446,8 @@ export default function QuranAudioPlayer() {
             seekTo(0);
           }} className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors" data-testid="button-restart">
             <RotateCcw className="w-4 h-4" /> {tr("إعادة")}</button>
-          {prevSurah && <button onClick={goPrev} className="text-primary hover:underline">{language === "en" ? prevSurah.englishName : prevSurah.name}</button>}
-          {nextSurah && <button onClick={goNext} className="text-primary hover:underline">{language === "en" ? nextSurah.englishName : nextSurah.name}</button>}
+          {prevSurah && <button onClick={goPrev} className="text-primary hover:underline">{language !== "ar" ? prevSurah.englishName : prevSurah.name}</button>}
+          {nextSurah && <button onClick={goNext} className="text-primary hover:underline">{language !== "ar" ? nextSurah.englishName : nextSurah.name}</button>}
         </div>
 
         {/* playback mode */}

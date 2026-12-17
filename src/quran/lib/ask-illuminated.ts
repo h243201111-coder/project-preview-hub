@@ -1,4 +1,4 @@
-import { questionLanguage, type AppLanguage } from "./language";
+import { LANGUAGE_INFO, questionLanguage, type AppLanguage } from "./language";
 import { localizeReference } from "./localized-content";
 export type CorpusEntry = { id: string; label: string; text: string };
 
@@ -141,7 +141,7 @@ export async function askIlluminated(question: string, language: AppLanguage = q
   try {
     const index = await loadIndex();
     const matches = searchCorpus(trimmed, index, 5);
-    const aiAnswer = (await askLovable(trimmed, language)) ?? (await askWorker(language === "en" ? `${trimmed}\nRespond entirely in English, including translations of quotations.` : trimmed, matches));
+    const aiAnswer = (await askLovable(trimmed, language)) ?? (await askWorker(language !== "ar" ? `${trimmed}\nRespond entirely in ${LANGUAGE_INFO[language].name}, including translations of quotations.` : trimmed, matches));
     if (aiAnswer) return { ok: true, answer: aiAnswer, references: matches };
     if (!matches.length) {
       return {
@@ -151,7 +151,7 @@ export async function askIlluminated(question: string, language: AppLanguage = q
     }
     const localized = await Promise.all(matches.map(m => localizeReference(m, language)));
     const sections = localized.map((m) => `### ${m.label}\n${m.text.trim()}`);
-    const answer = `${language === "en" ? "Here are the closest reference texts from the Quran and tafsir:" : "إليك أقرب النصوص الموثقة من القرآن الكريم والتفسير الميسر لسؤالك:"}\n\n${sections.join("\n\n---\n\n")}`;
+    const answer = `${language !== "ar" ? "Here are the closest reference texts from the Quran and tafsir:" : "إليك أقرب النصوص الموثقة من القرآن الكريم والتفسير الميسر لسؤالك:"}\n\n${sections.join("\n\n---\n\n")}`;
     return { ok: true, answer, references: matches, offline: true };
   } catch {
     return { ok: false, error: "تعذر البحث في النصوص الموثقة داخل التطبيق. حاول مرة أخرى." };

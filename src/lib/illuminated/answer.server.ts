@@ -1,3 +1,4 @@
+import { LANGUAGE_INFO, type AppLanguage } from "@/quran/lib/language";
 import { createResponsesCall } from "./responses.server";
 import corpus from "./corpus.json";
 
@@ -15,7 +16,7 @@ function findMatches(question: string): Entry[] {
     .map((x) => x.e);
 }
 
-export async function answerReligiousQuestion(question: string, apiKey: string, language?: "ar" | "en") {
+export async function answerReligiousQuestion(question: string, apiKey: string, language?: AppLanguage) {
   const matches = findMatches(question);
   const geminiKey = process.env["GEMINI_API_KEY"] || apiKey;
   const useGemini = false;
@@ -39,7 +40,7 @@ export async function answerReligiousQuestion(question: string, apiKey: string, 
         content: `السؤال: ${question}\n\nنصوص موثقة من التطبيق (قد تكون ذات صلة أو لا):\n${matches.length ? "" : "لا توجد"}${matches.map((r) => `[${r.id}] ${r.label}\n${r.text}`).join("\n\n")}`,
       },
     ],
-    language === "en" ? `${instructions}\nThe app language is English. Answer entirely in English; use English translations of all quotations and reference labels, not Arabic text.` : language === "ar" ? `${instructions}\nلغة التطبيق العربية؛ أجب بالعربية.` : instructions
+    language && language !== "ar" ? `${instructions}\nThe app language is ${LANGUAGE_INFO[language].name}. Answer entirely in ${LANGUAGE_INFO[language].name}; use ${LANGUAGE_INFO[language].name} translations of all quotations and reference labels, not Arabic text.` : language === "ar" ? `${instructions}\nلغة التطبيق العربية؛ أجب بالعربية.` : instructions
   );
   const answer = await result.text;
   return { answer, references: matches };

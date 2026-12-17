@@ -24,7 +24,7 @@ export function SurahCard({ surah }: { surah: SurahMeta }) {
         </div>
       </div>
       <div className="font-serif text-xl text-foreground text-start" dir={dir}>
-        {language === "en" ? surah.englishName : surah.name}
+        {language !== "ar" ? surah.englishName : surah.name}
       </div>
     </Link>
   );

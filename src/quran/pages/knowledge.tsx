@@ -12,9 +12,9 @@ const levelIcons = [Sprout, Compass, Swords, Medal, Crown];
 const categoryIcons = { fiqh: GraduationCap, quran: BookOpen, history: Landmark, mixed: Sparkles };
 
 export default function KnowledgePage() {
-  const { language, dir } = useLanguage();
+  const { language, dir, pick } = useLanguage();
   const L = (t: AppText) => (language === "ar" ? t.ar : t.en);
-  const tr = (ar: string, en: string) => language === "ar" ? ar : en;
+  const tr = pick;
   const { progress, buyNextLevel, earnPoints } = useKnowledge();
   const [active, setActive] = useState<QuizCategoryId>("fiqh");
   const [notice, setNotice] = useState("");

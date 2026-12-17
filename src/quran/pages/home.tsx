@@ -1,3 +1,4 @@
+import { LANGUAGE_INFO } from "@/quran/lib/language";
 import { Link } from "@/quran/wouter-shim";
 import minshawiHeaderUrl from "@/assets/minshawi-header-clear.webp";
 import { useLanguage } from "@/quran/components/language-provider";
@@ -94,7 +95,7 @@ export default function Home() {
       aria-label={t("الصفحة الرئيسية")}
     >
       <div className="quran-home-art">
-        {language === "en" ? <div className="quran-home-header relative overflow-hidden">
+        {language !== "ar" ? <div className="quran-home-header relative overflow-hidden">
           <img src={minshawiHeaderUrl} alt={t("فضيلة الشيخ محمد صديق المنشاوي")} className="h-full w-full" draggable={false} />
           <div className="absolute inset-x-0 bottom-0 flex h-[24%] flex-col items-center justify-start bg-background px-4 pt-1 text-center">
             <p className="font-semibold text-primary text-lg leading-6">Muhammad Siddiq Al-Minshawi</p>
@@ -112,7 +113,7 @@ export default function Home() {
           aria-hidden="true"
         />
         <nav className="home-button-stack" aria-label={t("أقسام التطبيق")}>
-          <Link href="/quran-english" className="home-image-button" data-testid="link-quran-english" aria-label="The Holy Quran in English">{language === "en" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><BookOpen className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">The Holy Quran in English</span></span> : <img src={buttonAsset("quran-english-new")} alt="The Holy Quran in English — Complete and written out" draggable={false} />}</Link>
+          <Link href="/quran-english" className="home-image-button" data-testid="link-quran-english" aria-label="The Holy Quran in English">{language !== "ar" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><BookOpen className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{LANGUAGE_INFO[language].quranTitle}</span></span> : <img src={buttonAsset("quran-english-new")} alt="The Holy Quran in English — Complete and written out" draggable={false} />}</Link>
               <Link
                 href="/illuminated-book"
                 className="home-image-button"
@@ -131,7 +132,7 @@ export default function Home() {
               data-testid={button.testid}
               aria-label={t(button.label)}
             >
-              {language === "en" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><Icon className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{t(button.label)}</span></span> : <img
+              {language !== "ar" ? <span className="flex items-center gap-4 rounded-lg border border-border bg-card p-5"><Icon className="size-6 shrink-0 text-accent"/><span className="font-semibold text-primary">{t(button.label)}</span></span> : <img
                 src={buttonAsset(button.image)}
                 alt={button.label}
                 draggable={false}

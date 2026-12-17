@@ -4,7 +4,8 @@ import { Link, useLocation } from "@/quran/wouter-shim";
 import { ChevronRight } from "lucide-react";
 import { useSurahList } from "@/quran/hooks/useSurahList";
 import { Skeleton } from "@/quran/components/ui/skeleton";
-import { loadTafsirSurah, pickTafsir, TAFSIR_EDITION } from "@/quran/lib/tafsir-online";
+import { loadTafsirSurah, pickTafsir } from "@/quran/lib/tafsir-online";
+import { LANGUAGE_INFO } from "@/quran/lib/language";
 
 /* ── Surah list page ───────────────────────────────────────────────── */
 export default function Tafsir() {
@@ -19,7 +20,7 @@ export default function Tafsir() {
         </Link>
         <div>
           <h1 className="font-serif text-2xl text-primary font-bold">{tr("تفسير القرآن الكريم")}</h1>
-          <p className="text-muted-foreground text-sm font-sans">{language === "en" ? "Ibn Kathir · English edition" : tr("التفسير الميسّر — مجمع الملك فهد")}</p>
+          <p className="text-muted-foreground text-sm font-sans">{language !== "ar" ? LANGUAGE_INFO[language].tafsirLabel : tr("التفسير الميسّر — مجمع الملك فهد")}</p>
         </div>
       </div>
 
@@ -49,7 +50,7 @@ export default function Tafsir() {
                   <span className="font-sans text-primary font-semibold text-xs">{surah.number}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-serif text-xl text-foreground">{language === "en" ? surah.englishName : surah.name}</p>
+                  <p className="font-serif text-xl text-foreground">{language !== "ar" ? surah.englishName : surah.name}</p>
                   <p className="font-sans text-xs text-muted-foreground">
                     {surah.englishName} — {surah.numberOfAyahs} {tr("آية")}</p>
                 </div>
@@ -84,10 +85,10 @@ export function TafsirReader() {
     setLoading(true); setError(false); setAyahs([]); setExpanded(new Set());
     Promise.all([
       fetch(`/data/quran/quran-uthmani/${number}.json`).then((r) => r.json()),
-      loadTafsirSurah(language === "en" ? TAFSIR_EDITION.en : TAFSIR_EDITION.ar, number),
+      loadTafsirSurah(LANGUAGE_INFO[language].tafsir, number),
     ])
       .then(([arabicData, tafsirData]) => {
-        setSurahName(language === "en" ? arabicData.data.englishName : arabicData.data.name);
+        setSurahName(language !== "ar" ? arabicData.data.englishName : arabicData.data.name);
         const arabicAyahs: any[] = arabicData.data.ayahs;
 
         const merged: TafsirAyah[] = arabicAyahs.map((a, i) => ({
@@ -125,7 +126,7 @@ export function TafsirReader() {
           {surahName ? (
             <div>
               <h1 className="font-serif text-xl text-primary font-bold">{surahName}</h1>
-              <p className="text-xs text-muted-foreground font-sans">{language === "en" ? "Ibn Kathir · English edition" : tr("التفسير الميسّر")}</p>
+              <p className="text-xs text-muted-foreground font-sans">{language !== "ar" ? LANGUAGE_INFO[language].tafsirLabel : tr("التفسير الميسّر")}</p>
             </div>
           ) : <Skeleton className="h-6 w-32" />}
         </div>

@@ -37,7 +37,7 @@ export function AppPreparation() {
     void loadBaseRecitationFiles().then(check);
     return () => { disposed = true; if (timer) clearTimeout(timer); };
   }, [attempt]);
-  const en = language === "en";
+  const en = language !== "ar";
   const confirm = state?.status === "confirmation" || state?.status === "wifi";
   return <Dialog open={state !== null}>
     <DialogContent overlayClassName="z-[1200]" className="z-[1201] max-w-[min(22rem,calc(100vw-2rem))] rounded-lg text-center [&>button:last-child]:hidden"

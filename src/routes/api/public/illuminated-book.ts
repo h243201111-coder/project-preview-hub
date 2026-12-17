@@ -1,3 +1,4 @@
+import { APP_LANGUAGES, type AppLanguage } from "@/quran/lib/language";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
@@ -16,7 +17,7 @@ function corsHeaders(request: Request): Record<string, string> {
   };
 }
 
-const Body = z.object({ question: z.string().trim().min(3).max(2000), language: z.enum(["ar", "en"]).optional() });
+const Body = z.object({ question: z.string().trim().min(3).max(2000), language: z.enum(APP_LANGUAGES).optional() });
 
 export const Route = createFileRoute("/api/public/illuminated-book")({
   server: {
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/api/public/illuminated-book")({
       POST: async ({ request }) => {
         const headers = corsHeaders(request);
         let question: string;
-        let language: "ar" | "en" | undefined;
+        let language: AppLanguage | undefined;
         try {
           const body = Body.parse(await request.json());
           question = body.question;

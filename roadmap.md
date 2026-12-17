@@ -48,3 +48,5 @@
 - [x] Smaller home buttons and a whiter home page.
 - [x] Illuminated Book reward videos no longer hang when closed early.
 - [ ] Real-phone check of ads and hadith — needs the user's Android build.
+
+- [x] French, German, Russian and Indonesian: interface wording, Quran meanings, tafsir and answers in the chosen language; duas, adhkar and quiz questions stay in English until a published translation is supplied.

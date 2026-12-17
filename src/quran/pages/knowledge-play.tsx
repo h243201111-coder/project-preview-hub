@@ -9,9 +9,9 @@ import { isStageUnlocked } from "@/quran/lib/knowledge-progress";
 import { STAGE_COMPLETE_POINTS, type AppText, type QuizCategoryId } from "@/quran/lib/knowledge-types";
 export const PASS_SCORE = 7;
 export default function QuizPlay({ category, level, stage }: { category: QuizCategoryId; level: number; stage: number }) {
-  const { language, dir } = useLanguage();
+  const { language, dir, pick } = useLanguage();
   const L = (t: AppText) => (language === "ar" ? t.ar : t.en);
-  const tr = (ar: string, en: string) => language === "ar" ? ar : en;
+  const tr = pick;
   const { progress, ready, finishStage } = useKnowledge();
   const cat = getCategory(category);
   const questions = cat.levels[level - 1]?.stages[stage - 1] ?? [];

@@ -146,7 +146,7 @@ export default function QuranAudio() {
                     <span className="font-sans text-primary font-semibold text-xs">{surah.number}</span>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-serif text-xl text-foreground">{language === "en" ? surah.englishName : surah.name}</p>
+                    <p className="font-serif text-xl text-foreground">{language !== "ar" ? surah.englishName : surah.name}</p>
                     <p className="font-sans text-xs text-muted-foreground">{surah.englishName} — {surah.englishNameTranslation}</p>
                   </div>
                   <div className="flex-shrink-0">
