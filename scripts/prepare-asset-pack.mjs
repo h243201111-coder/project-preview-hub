@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 
 const MB = 1024 * 1024;
 /** Download size Google Play should show for the first install (base app). */
-export const DEFAULT_BASE_TARGET_MB = 120;
+export const DEFAULT_BASE_TARGET_MB = 130;
 /** Allowance for compiled code, native libraries and resources outside the web files. */
 const NATIVE_OVERHEAD_BYTES = 8 * MB;
 export const BASE_MANIFEST = 'base-files.json';
