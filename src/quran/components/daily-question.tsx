@@ -12,7 +12,7 @@ type Phase = "idle" | "spinning" | "question" | "result";
 /** Closable window shown at most once every 24 hours; alternates between the slot machine and the crystal orb. */
 export function DailyQuestion() {
   const { language, dir } = useLanguage();
-  const L = (t: AppText) => t[language];
+  const L = (t: AppText) => (language === "ar" ? t.ar : t.en);
   const tr = (ar: string, en: string) => (language === "ar" ? ar : en);
   const { progress, ready, recordDailyShown, rewardDaily } = useKnowledge();
   const path = useRouterState({ select: s => s.location.pathname });

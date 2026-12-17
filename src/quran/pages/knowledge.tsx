@@ -13,7 +13,7 @@ const categoryIcons = { fiqh: GraduationCap, quran: BookOpen, history: Landmark,
 
 export default function KnowledgePage() {
   const { language, dir } = useLanguage();
-  const L = (t: AppText) => t[language];
+  const L = (t: AppText) => (language === "ar" ? t.ar : t.en);
   const tr = (ar: string, en: string) => language === "ar" ? ar : en;
   const { progress, buyNextLevel, earnPoints } = useKnowledge();
   const [active, setActive] = useState<QuizCategoryId>("fiqh");

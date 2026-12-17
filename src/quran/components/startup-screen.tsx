@@ -11,7 +11,7 @@ export function StartupScreen() {
 
   useEffect(() => {
     let active = true;
-    try { setLanguage(resolveLanguage(localStorage.getItem(LANGUAGE_KEY), navigator.language)); } catch { setLanguage(resolveLanguage(null, navigator.language)); }
+    try { setLanguage(resolveLanguage(localStorage.getItem(LANGUAGE_KEY), navigator.language) === "ar" ? "ar" : "en"); } catch { setLanguage(resolveLanguage(null, navigator.language) === "ar" ? "ar" : "en"); }
     const images = Array.from(document.images);
     const imageReady = (image: HTMLImageElement) => {
       if (image.complete) return Promise.resolve();
