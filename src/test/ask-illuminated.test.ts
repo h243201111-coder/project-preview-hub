@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeLocalAnswer, indexEntry, normalizeArabic, searchCorpus } from "@/quran/lib/ask-illuminated";
+import { REFERENCE_BOOKS, composeAnswer, indexEntry, normalizeArabic, pickExcerpts, searchCorpus } from "@/quran/lib/ask-illuminated";
 
 describe("Illuminated Book offline search", () => {
   it("normalizes Arabic diacritics and letter variants", () => {
@@ -46,10 +46,39 @@ describe("Illuminated Book on-device ranking", () => {
     expect(searchCorpus("xyz qwerty", index)).toEqual([]);
   });
 
-  it("arranges verses before their explanation", () => {
-    const answer = composeLocalAnswer([passages[1]!]);
-    expect(answer.indexOf("﴿والله يحب الصابرين﴾")).toBeGreaterThan(-1);
-    expect(answer.indexOf("### الآيات")).toBeLessThan(answer.indexOf("### التفسير الميسر"));
-    expect(answer).toContain("والله يحب من ثبت على طاعته");
+  it("skips a hadith that shares only one word with the question", () => {
+    const hadith = [{ id: "bukhari:1", label: "صحيح البخاري، الحديث 1", text: "إنما الأعمال بالنيات" }].map(indexEntry);
+    expect(searchCorpus("النية في الأعمال", hadith, 2, 0.75)[0]?.id).toBe("bukhari:1");
+    expect(searchCorpus("أعمال الحج والعمرة والطواف", hadith, 2, 0.75)).toEqual([]);
+  });
+});
+
+describe("Illuminated Book answer written from references", () => {
+  const verse = { id: "q2:275", label: "سورة البقرة، الآية 275 — التفسير الميسر", text: "وأحل الله البيع وحرم الربا\nالتفسير الميسر: أحل الله البيع وحرم الربا لما فيه من الظلم." };
+  const book = REFERENCE_BOOKS[1];
+
+  it("quotes the part of a long reference that speaks about the question", () => {
+    const text = "الكلام على البسملة وما فيها من اللغة. [[حاشية المحقق]]\nالمسألة الثانية: الربا محرم بالإجماع وهو من الكبائر.\nثم ذكر المفسر أسماء الرواة.";
+    const parts = pickExcerpts(text, "حكم الربا", 1);
+    expect(parts).toEqual(["المسألة الثانية: الربا محرم بالإجماع وهو من الكبائر."]);
+  });
+
+  it("falls back to the opening of the reference when nothing matches", () => {
+    expect(pickExcerpts("الفقرة الأولى.\nالفقرة الثانية.", "حكم الربا", 2)).toEqual(["الفقرة الأولى."]);
+    expect(pickExcerpts("", "حكم الربا")).toEqual([]);
+  });
+
+  it("writes a summary, then each book under its own heading, then hadith", () => {
+    const hadith = { id: "muslim:5", label: "صحيح مسلم، الحديث 5", text: "لعن رسول الله آكل الربا" };
+    const answer = composeAnswer("ما حكم الربا؟", [verse], [{ book, verse, parts: ["الربا محرم بالإجماع."] }], [hadith]);
+    const order = ["### خلاصة الجواب", "﴿وأحل الله البيع وحرم الربا﴾", "لما فيه من الظلم", `### ${book.heading} — ${book.title}`, "الربا محرم بالإجماع.", "### من الأحاديث", "لعن رسول الله آكل الربا"].map((piece) => answer.indexOf(piece));
+    expect(order.every((position) => position >= 0)).toBe(true);
+    expect([...order].sort((x, y) => x - y)).toEqual(order);
+  });
+
+  it("leaves out a book that could not be reached", () => {
+    const answer = composeAnswer("ما حكم الربا؟", [verse], [], []);
+    expect(answer).not.toContain(book.title);
+    expect(answer).toContain("### خلاصة الجواب");
   });
 });

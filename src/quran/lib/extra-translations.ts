@@ -1,5 +1,7 @@
 /** English wording of the memorization plan, player extras and quiz screens. */
 export const EXTRA_ENGLISH: Record<string, string> = {
+  "ملاحظة: لا يوجد اتصال بالإنترنت الآن، فالإجابة من القرآن الكريم والتفسير الميسر والأحاديث المحفوظة في التطبيق فقط. اتصل بالإنترنت لتظهر شروح السعدي والقرطبي وابن كثير.": "Note: there is no internet connection right now, so this answer comes only from the Quran, Tafsir al-Muyassar and the hadith saved in the app. Connect to the internet to see the explanations of al-Saadi, al-Qurtubi and Ibn Kathir.",
+  "هذه إجابة تعليمية يجمعها التطبيق آليًا من نصوص المراجع الأقرب إلى كلمات سؤالك، بلا ذكاء اصطناعي؛ فقد لا تطابق مقصودك تمامًا، وليست فتوى ولا بديلًا عن أهل العلم. كل ما فيها منقول من القرآن الكريم والتفسير الميسر وتفسير السعدي والقرطبي وابن كثير وصحيحي البخاري ومسلم والأربعين النووية. راجع عالمًا موثوقًا في الأحكام الشخصية والمسائل الخلافية.": "This is an educational answer that the app gathers automatically from the reference texts closest to the words of your question, without artificial intelligence. It may not match exactly what you meant, and it is not a fatwa or a substitute for scholars. Everything in it is quoted from the Quran, Tafsir al-Muyassar, the tafsir of al-Saadi, al-Qurtubi and Ibn Kathir, Sahih al-Bukhari, Sahih Muslim and al-Nawawi's Forty Hadith. Consult a trusted scholar for personal rulings and disputed matters.",
   "متابعة من حيث توقفت": "Continue where you left off",
   "سرعة التلاوة": "Recitation speed",
   "مؤقت النوم": "Sleep timer",
