@@ -17,7 +17,7 @@ export const TOPICS: Topic[] = [
   { ar: ["توكل", "وكيل", "حسبنا الله"], other: ["trust", "reliance", "tawakkul", "confiance", "vertrauen", "tawakal", "упован"] },
   { ar: ["تقوي", "متقين", "اتقوا"], other: ["piety", "taqwa", "god-fearing", "righteous", "piété", "piete", "frömmigkeit", "takwa", "богобоязн", "благочест"] },
   { ar: ["ايمان", "مومن", "امنوا"], other: ["faith", "belief", "believer", "iman", "foi", "croyant", "glaube", "gläubig", "вер"] },
-  { ar: ["والدين", "والديه", "ابويه", "امه"], other: ["parents", "mother", "father", "parent", "mère", "père", "eltern", "mutter", "vater", "orang tua", "родител", "мать", "отец"] },
+  { ar: ["والدين", "والديه", "ابويه", "احسانا", "وصينا", "امه"], other: ["parents", "mother", "father", "parent", "mère", "père", "eltern", "mutter", "vater", "orang tua", "родител", "мать", "отец"] },
   { ar: ["جنه", "جنات", "فردوس", "نعيم"], other: ["paradise", "heaven", "jannah", "paradis", "paradies", "surga", "рай"] },
   { ar: ["نار", "جهنم", "عذاب", "سعير"], other: ["hell", "hellfire", "punishment", "enfer", "hölle", "holle", "neraka", "ад", "наказан"] },
   { ar: ["موت", "ميت", "يتوفي", "اجل"], other: ["death", "dying", "mort", "tod", "kematian", "mati", "смерт"] },
@@ -45,5 +45,8 @@ export const TOPICS: Topic[] = [
   { ar: ["غيبه", "يغتب", "ظن", "تجسس", "نميمه"], other: ["backbiting", "gossip", "suspicion", "médisance", "medisance", "lästern", "ghibah", "gibah", "сплетн", "злослов"] },
   { ar: ["اخلاق", "حسن", "احسان", "معروف", "بر"], other: ["manners", "character", "kindness", "goodness", "ihsan", "bonté", "bonte", "güte", "akhlak", "kebaikan", "добро", "нрав"] },
   { ar: ["يتيم", "مسكين", "فقير", "فقراء"], other: ["orphan", "poor", "needy", "orphelin", "pauvre", "waise", "arm", "yatim", "miskin", "сирот", "бедн"] },
+  { ar: ["وضوء", "توض", "طهاره", "فاغسلوا", "تيمم", "فاطهروا"], other: ["ablution", "wudu", "wudhu", "purification", "ablutions", "gebetswaschung", "wudhu", "омовен"] },
+  { ar: ["ميراث", "ورث", "يوصيكم", "تركه", "وصيه"], other: ["inheritance", "heirs", "héritage", "heritage", "erbe", "erbschaft", "warisan", "наследств"] },
+  { ar: ["بدر", "احد", "حنين", "احزاب", "غزوه"], other: ["badr", "uhud", "battle", "bataille", "schlacht", "perang", "битв"] },
   { ar: ["نيه", "نيات", "اخلاص", "مخلص"], other: ["intention", "sincerity", "niyyah", "sincérité", "absicht", "aufrichtig", "niat", "ikhlas", "намерен", "искренн"] },
 ];

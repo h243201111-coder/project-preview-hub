@@ -13,7 +13,7 @@ const STOP_WORDS = new Set([
   "هو", "هي", "هم", "ان", "او", "ثم", "هذا", "هذه", "ذلك", "تلك", "التي", "الذي",
   "الذين", "مع", "كان", "يكون", "تكون", "قد", "لقد", "لا", "لم", "لن", "بل", "كل",
   "بين", "عند", "بعد", "قبل", "حول", "معنى", "معني", "تفسير", "حكم", "ماهو", "ماهي", "اريد",
-  "الله", "لله", "فضل", "قصه", "ايه", "ايات", "سوره", "ماذا", "قال", "يقول", "ورد", "جاء", "القران", "اذكر", "اشرح",
+  "الله", "لله", "فضل", "كيفيه", "طريقه", "احكام", "انواع", "اقسام", "تعريف", "مفهوم", "شروط", "قصه", "ايه", "ايات", "سوره", "ماذا", "قال", "يقول", "ورد", "جاء", "القران", "اذكر", "اشرح",
 ]);
 
 export type IndexedEntry = { entry: CorpusEntry; norm: string; words?: string; verseWords?: string; skeleton?: string };
@@ -55,8 +55,14 @@ function skeletonOf(words: string): string {
 /** Prepares one passage for searching: its words, the verse's words alone, and their vowel-less form. */
 export function indexEntry(entry: CorpusEntry): IndexedEntry {
   const norm = normalizeArabic(`${entry.label} ${entry.text}`);
-  const words = wordsOf(norm);
-  return { entry, norm, words, verseWords: wordsOf(normalizeArabic(entry.text.split("\n")[0] ?? "")), skeleton: skeletonOf(words) };
+  const firstLine = entry.text.split("\n")[0] ?? "";
+  const verse = normalizeArabic(firstLine);
+  // The Quran's script writes some long vowels as a small mark ("ٱلْوَٰلِدَيْنِ"); add the everyday spelling too.
+  const written = new Set(verse.split(" "));
+  const everyday = normalizeArabic(firstLine.replace(/\u0670/g, "ا")).split(" ").filter((word) => !written.has(word)).join(" ");
+  const extra = everyday ? wordsOf(everyday).slice(1) : "";
+  const words = wordsOf(norm) + extra;
+  return { entry, norm, words, verseWords: wordsOf(verse) + extra, skeleton: skeletonOf(words) };
 }
 
 /** `source` numbers the question word a term came from, so its other forms count as that same word. */
@@ -100,10 +106,16 @@ export function buildQueryTerms(question: string): QueryTerm[] {
   return Array.from(terms.values());
 }
 
-/** 1 for the whole word, 0.8 for a word starting with it, 0 when absent. Short words must match whole. */
+/**
+ * 1 for the whole word, 0.8 for a word starting with it, 0 when absent; short words must
+ * match whole. A passage that repeats the word is about it, so repeats add up to 60%.
+ */
 function wordHit(words: string, term: string): number {
-  if (words.includes(` ${term} `)) return 1;
-  return term.length >= 3 && words.includes(` ${term}`) ? 0.8 : 0;
+  const base = words.includes(` ${term} `) ? 1 : term.length >= 3 && words.includes(` ${term}`) ? 0.8 : 0;
+  if (!base) return 0;
+  let repeats = 0;
+  for (let at = words.indexOf(` ${term}`); at !== -1 && repeats < 3; at = words.indexOf(` ${term}`, at + 1)) repeats += 1;
+  return base * (1 + 0.3 * (repeats - 1));
 }
 
 /**
@@ -124,13 +136,14 @@ export function searchCorpus(question: string, entries: IndexedEntry[], limit = 
     const verseWords = item.verseWords ?? words;
     terms.forEach((term, column) => {
       // A match in the verse counts double; another form of the word counts least.
-      let hit = wordHit(verseWords, term.text) * 2 || wordHit(words, term.text);
+      let hit = wordHit(verseWords, term.text) * 1.5 + wordHit(words, term.text);
       if (!hit) {
         const skeleton = skeletons[column] ?? "";
         if (skeleton.length >= 3 && (item.skeleton ?? skeletonOf(words)).includes(` ${skeleton}`)) hit = 0.5;
       }
       if (hit) {
-        (hits[column] as Float32Array)[row] = hit;
+        // Negative marks a loose match: it adds to the score but does not count as covering the word.
+        (hits[column] as Float32Array)[row] = hit === 0.5 ? -hit : hit;
         frequency[column] = (frequency[column] ?? 0) + 1;
       }
     });
@@ -142,11 +155,12 @@ export function searchCorpus(question: string, entries: IndexedEntry[], limit = 
     let score = 0;
     const sources = new Set<number>();
     terms.forEach((term, column) => {
-      const hit = (hits[column] as Float32Array)[row] ?? 0;
-      if (!hit) return;
+      const stored = (hits[column] as Float32Array)[row] ?? 0;
+      if (!stored) return;
+      const hit = Math.abs(stored);
       const rarity = Math.log(1 + entries.length / (1 + (frequency[column] ?? 0)));
       score += hit * term.weight * rarity;
-      sources.add(term.source);
+      if (stored > 0) sources.add(term.source);
     });
     const covered = sources.size;
     if (!score || covered / originals < minCoverage) return;
@@ -160,7 +174,10 @@ export function searchCorpus(question: string, entries: IndexedEntry[], limit = 
 
   const chosen: CorpusEntry[] = [];
   const seenExplanations = new Set<string>();
-  for (const { entry } of scored) {
+  const weakest = (scored[0]?.score ?? 0) * 0.5;
+  for (const { entry, score } of scored) {
+    // Passages far behind the best one share a word with the question but are not about it.
+    if (score < weakest) break;
     const explanation = entry.text.split("\n").slice(1).join("\n").trim() || entry.text;
     if (seenExplanations.has(explanation)) continue;
     seenExplanations.add(explanation);
@@ -316,7 +333,7 @@ export async function askIlluminated(question: string, language: AppLanguage = q
   }
   try {
     const index = await loadIndex();
-    const verses = searchCorpus(trimmed, index.quran, VERSES_IN_ANSWER);
+    const verses = searchCorpus(trimmed, index.quran, VERSES_IN_ANSWER, 0.5);
     // A hadith is quoted only when it covers the question, not for one shared word.
     const hadith = searchCorpus(trimmed, index.hadith, 2, 0.75);
     if (!verses.length && !hadith.length) {
